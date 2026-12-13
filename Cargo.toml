@@ -1,0 +1,55 @@
+[package]
+name = "clickhouse-migrator"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Manage ClickHouse schema migrations with ease"
+license = "MIT"
+repository = "https://github.com/CommName/clickhouse-migrator-rs"
+readme = "README.md"
+keywords = ["clickhouse", "migration", "database", "schema", "sql"]
+categories = ["database"]
+include = ["src/**/*.rs", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+
+[dev-dependencies]
+clickhouse = "0.15"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+# Duplicates deep in the dependency tree are out of our control;
+# cargo-deny (deny.toml) reports them instead.
+multiple_crate_versions = "allow"
+# Hand-picked `restriction` lints. That group is not meant to be enabled
+# wholesale: several of its lints contradict each other or clippy's defaults.
+allow_attributes_without_reason = "warn"
+clone_on_ref_ptr = "warn"
+dbg_macro = "warn"
+expect_used = "warn"
+get_unwrap = "warn"
+indexing_slicing = "warn"
+missing_assert_message = "warn"
+panic = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+redundant_type_annotations = "warn"
+str_to_string = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "warn"
+unimplemented = "warn"
+unnecessary_safety_comment = "warn"
+unwrap_used = "warn"

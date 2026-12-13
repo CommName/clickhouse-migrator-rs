@@ -1,0 +1,7 @@
+# https://release-plz.dev/docs/config
+[workspace]
+# Publish only when a release PR is merged, not on every push to main
+# whose version is not yet on crates.io.
+release_always = false
+# Detect breaking API changes with cargo-semver-checks when bumping versions.
+semver_check = true
